@@ -1,14 +1,20 @@
 {
   description = "Development environment for nix-bun";
 
+  nixConfig = {
+    extra-substituters = [ "https://ryoppippi.cachix.org" ];
+    extra-trusted-public-keys = [
+      "ryoppippi.cachix.org-1:b2LbtWNvJeL/qb1B6TYOMK+apaCps4SCbzlPRfSQIms="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Keep repo-hooks on its own nixpkgs: its hk then matches the build on
+    # ryoppippi.cachix.org instead of compiling locally.
+    repo-hooks.url = "github:x-ryoppippi/repo-hooks.nix";
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
@@ -21,7 +27,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.treefmt-nix.flakeModule
-        inputs.git-hooks.flakeModule
+        inputs.repo-hooks.flakeModules.default
       ];
 
       systems = import ../systems.nix;
@@ -29,15 +35,18 @@
       perSystem =
         {
           config,
+          lib,
           pkgs,
           ...
         }:
         let
           bun = import ./.. { inherit pkgs; };
+          treefmt = lib.getExe config.treefmt.build.wrapper;
         in
         {
           treefmt = {
-            projectRootFile = ".git/config";
+            projectRoot = ./..;
+            projectRootFile = "systems.nix";
             programs = {
               nixfmt.enable = true;
               deadnix.enable = true;
@@ -47,21 +56,30 @@
             };
           };
 
-          pre-commit.settings = {
+          repo-hooks = {
             src = ./..;
-            package = pkgs.prek;
-            hooks = {
-              treefmt = {
-                enable = true;
-                package = config.treefmt.build.wrapper;
+            settings.hooks.pre-commit = {
+              fix = true;
+              stash = "git";
+              steps = {
+                treefmt = {
+                  glob = "**/*";
+                  check = "${treefmt} --fail-on-change --no-cache {{files}}";
+                  fix = "${treefmt} {{files}}";
+                };
+                renovate-config-validator = {
+                  glob = [
+                    "**/renovate.json"
+                    "**/renovate.json5"
+                  ];
+                  depends = [ "treefmt" ];
+                  check = "${pkgs.renovate}/bin/renovate-config-validator {{files}}";
+                };
+                gitleaks = {
+                  depends = [ "treefmt" ];
+                  check = "${lib.getExe pkgs.gitleaks} git --pre-commit --redact --staged --verbose";
+                };
               };
-              renovate-config-validator = {
-                enable = true;
-                entry = "${pkgs.renovate}/bin/renovate-config-validator";
-                files = "renovate\\.json5?$";
-                language = "system";
-              };
-              gitleaks.enable = true;
             };
           };
 
@@ -71,8 +89,9 @@
           };
 
           devShells.default = pkgs.mkShellNoCC {
-            inherit (config.pre-commit) shellHook;
+            inherit (config.repo-hooks) shellHook;
             packages = [
+              config.repo-hooks.runner
               config.packages.bun
               config.packages.typos
               config.packages.typos-lsp
