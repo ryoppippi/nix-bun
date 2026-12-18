@@ -4,19 +4,19 @@
 	"platforms": {
 		"x86_64-linux": {
 			"url": "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-x64-baseline.zip",
-			"hash": "sha256-TeayXRuFaxFcTZLYb7qMTRAioU5dj7W3K5cW+21h1ak="
+			"hash": "sha256-M2qOEp0mKfq3BWk1Oi7NSBteUSiegjhfftZf2yMhv7U="
 		},
 		"aarch64-linux": {
 			"url": "https://github.com/oven-sh/bun/releases/download/canary/bun-linux-aarch64.zip",
-			"hash": "sha256-vhpvOqADrcNsweZKkgtDWEunNLE/ncPqXKpJfqeP/bM="
+			"hash": "sha256-MunmQv4vB+dQ19w+ImodEp46LiDRyYFLsygSlNjRZUk="
 		},
 		"x86_64-darwin": {
 			"url": "https://github.com/oven-sh/bun/releases/download/canary/bun-darwin-x64-baseline.zip",
-			"hash": "sha256-sbT7nRRinIf1gxOy6CZkSUH7EXzKCJRmVk729hQj8Tc="
+			"hash": "sha256-hTnzwb5HoSmkUEjNomnwnra+cMur4USZG3TL27coC3c="
 		},
 		"aarch64-darwin": {
 			"url": "https://github.com/oven-sh/bun/releases/download/canary/bun-darwin-aarch64.zip",
-			"hash": "sha256-bbaHyZ03SVi95OCpcCOG/GyHISDg1AgNiCqpLMHtJ1g="
+			"hash": "sha256-BpzDsQtYX5gRrSKCd7hpWw3rcIaAdeTtTkz3ixwTONg="
 		}
 	}
 }
