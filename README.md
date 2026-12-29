@@ -8,16 +8,16 @@ This flake downloads upstream release archives directly from `oven-sh/bun`.
 
 ```bash
 # Run the latest version
-nix run github:ryoppippi/nix-bun
+nix run github:x-ryoppippi/nix-bun
 
 # Run a specific version
-nix run 'github:ryoppippi/nix-bun#"1.3.12"'
+nix run 'github:x-ryoppippi/nix-bun#"1.3.12"'
 
 # Run explicit package attributes
-nix run github:ryoppippi/nix-bun#bun
+nix run github:x-ryoppippi/nix-bun#bun
 
 # Run the latest canary build
-nix run github:ryoppippi/nix-bun#canary
+nix run github:x-ryoppippi/nix-bun#canary
 ```
 
 ## Features
@@ -44,9 +44,9 @@ Use this if you want:
 ### Quick Start
 
 ```bash
-nix run github:ryoppippi/nix-bun
+nix run github:x-ryoppippi/nix-bun
 
-nix shell github:ryoppippi/nix-bun
+nix shell github:x-ryoppippi/nix-bun
 bun --version
 ```
 
@@ -57,7 +57,7 @@ Add the input to your flake:
 ```nix
 {
   inputs = {
-    nix-bun.url = "github:ryoppippi/nix-bun";
+    nix-bun.url = "github:x-ryoppippi/nix-bun";
   };
 }
 ```
@@ -76,7 +76,7 @@ The flake provides both direct package outputs and overlay attributes:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-bun.url = "github:ryoppippi/nix-bun";
+    nix-bun.url = "github:x-ryoppippi/nix-bun";
   };
 
   outputs = { nixpkgs, nix-bun, ... }:
@@ -107,7 +107,7 @@ The flake provides both direct package outputs and overlay attributes:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-bun.url = "github:ryoppippi/nix-bun";
+    nix-bun.url = "github:x-ryoppippi/nix-bun";
   };
 
   outputs = { nixpkgs, nix-bun, ... }:
@@ -138,13 +138,13 @@ The flake provides both direct package outputs and overlay attributes:
 #### Add to devenv
 
 ```bash
-devenv inputs add nix-bun github:ryoppippi/nix-bun
+devenv inputs add nix-bun github:x-ryoppippi/nix-bun
 ```
 
 ```yaml
 inputs:
   nix-bun:
-    url: github:ryoppippi/nix-bun
+    url: github:x-ryoppippi/nix-bun
 ```
 
 ```nix
@@ -161,7 +161,7 @@ inputs:
 ```nix
 let
   nix-bun = import (builtins.fetchTarball {
-    url = "https://github.com/ryoppippi/nix-bun/archive/main.tar.gz";
+    url = "https://github.com/x-ryoppippi/nix-bun/archive/main.tar.gz";
   });
   pkgs = import <nixpkgs> {
     overlays = [ nix-bun.overlays.default ];
@@ -180,7 +180,7 @@ nix-bun.packages.${system}.default
 ```
 
 ```bash
-nix run 'github:ryoppippi/nix-bun#"1.3.12"'
+nix run 'github:x-ryoppippi/nix-bun#"1.3.12"'
 ```
 
 All tracked versions are available in the [`versions/`](./versions) directory.
@@ -190,8 +190,8 @@ All tracked versions are available in the [`versions/`](./versions) directory.
 The `canary` attribute tracks Bun's [rolling `canary` release](https://github.com/oven-sh/bun/releases/tag/canary), built from `main`:
 
 ```bash
-nix run github:ryoppippi/nix-bun#canary
-nix shell github:ryoppippi/nix-bun#canary
+nix run github:x-ryoppippi/nix-bun#canary
+nix shell github:x-ryoppippi/nix-bun#canary
 ```
 
 ```nix
@@ -261,3 +261,20 @@ nix build
 nix fmt ./dev
 nix flake check ./dev
 ```
+
+## Sponsors
+
+<p align="center">
+    <a href="https://github.com/sponsors/ryoppippi">
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/x-ryoppippi/.github/main/sponsors/sponsors.dark.svg">
+            <img src="https://raw.githubusercontent.com/x-ryoppippi/.github/main/sponsors/sponsors.svg" alt="Sponsors">
+        </picture>
+    </a>
+</p>
+
+<p align="center">
+    <a href="https://coderabbit.link/ryoppippi">CodeRabbit</a> ·
+    <a href="https://blacksmith.sh">Blacksmith</a> ·
+    <a href="https://github.com/sponsors/ryoppippi">Sponsor ryoppippi</a>
+</p>
